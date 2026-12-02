@@ -1,0 +1,151 @@
+/* Player Profile › Story + Academy profile › Story (round 12, brief docs/ui_changes/2026-12-02_player-stories.md; Figma 389:65885,
+   frames R12_P1..P4, components 386:7561). Design px at 1920, scaled by --px. Tokens only, no new token (brief §3).
+   G4 panel 1620 × 440 (same slot as every profile tab): section menu 300 at x 24 · rule · reading pane 800 (+ scrollbar) at
+   x 372 · rule · Identity 372 at x 1224. */
+
+/* ---------- the panel slot ---------- */
+.page.gx [data-grid="g4"] > .pf-panel:has(> .pf-body > [data-sty]) { padding: 0; }
+.pf-body:has(> [data-sty]) { overflow: hidden; padding: 0; display: flex; }
+.sty { flex: 1 1 auto; min-height: 0; height: 100%; box-sizing: border-box; display: grid;
+  grid-template-columns: calc(300 * var(--px)) calc(48 * var(--px)) calc(818 * var(--px)) calc(34 * var(--px)) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr); padding: calc(22 * var(--px)) calc(24 * var(--px)) calc(22 * var(--px)); }
+.sty-vr { display: block; width: 1px; height: 100%; background: var(--color-divider); margin-left: calc(24 * var(--px)); }
+.sty-vr.r { margin-left: calc(10 * var(--px)); }
+.sty-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Save Marker 386:7562: a 12 px hollow teal diamond, drawn */
+.sty-mk { width: calc(12 * var(--px)); height: calc(12 * var(--px)); min-width: 9px; min-height: 9px; flex: none; fill: none; stroke: var(--color-accent-teal); stroke-width: 1.7; vertical-align: middle; }
+
+/* ---------- section menu: Pause Item 21:93 (+ State=Disabled 386:7556) ---------- */
+.sty-menu { display: flex; flex-direction: column; min-height: 0; padding-top: calc(2 * var(--px)); }
+.sty-row { position: relative; display: block; flex: none; height: calc(54 * var(--px));   /* 6 sections since round 12b: Pause Item padding 6/6 */ margin: 0; padding: 0; border: 0; background: none; text-align: left;
+  font: 900 calc(24 * var(--px))/calc(40 * var(--px)) var(--font-family-display); letter-spacing: .01em; text-transform: uppercase; color: var(--color-text-label); cursor: pointer;
+  transition: color var(--motion-duration-fast) var(--motion-ease-out); }
+.sty-row > span { position: relative; display: inline-block; padding-bottom: calc(6 * var(--px)); white-space: nowrap; }
+.sty-row.sel { color: var(--color-text-primary); font-size: calc(30 * var(--px)); }
+.sty-row.sel > span::after, .sty-row:not(.sel):not(.dis):is(:hover, :focus-visible, .gp-focus) > span::after { content: ""; position: absolute; left: 0; bottom: 0; width: calc(120 * var(--px)); height: 3px;
+  background: linear-gradient(90deg, #3D8BFF, #F3B80C); }
+/* Focused (pad / keyboard on another row, mouse hover) = Pause Item Focused: white label, the underline at 60 %; no ring */
+.sty-row:not(.dis):is(:hover, :focus-visible, .gp-focus) { color: var(--color-text-primary); outline: none; background: none; }
+.sty-row:not(.sel):not(.dis):is(:hover, :focus-visible, .gp-focus) > span::after { opacity: .6; height: 2px; }
+.sty-row:is(:active, .gp-press) { transform: none; }
+/* Disabled "not written yet": clearly dimmer than a live row (critic re-review), skipped by the D-pad, the rhythm kept */
+.sty-row.dis { cursor: default; color: color-mix(in srgb, var(--color-text-inactive) 42%, transparent); }
+.sty-row.dis small { position: absolute; left: 0; top: calc(36 * var(--px)); font: 500 calc(14 * var(--px))/1.2 var(--font-family-ui); letter-spacing: 0; text-transform: none; color: var(--color-text-inactive); }
+.sty-key { display: flex; align-items: center; gap: calc(8 * var(--px)); margin: auto 0 0; padding: 0 0 calc(30 * var(--px)); font: 400 calc(14 * var(--px))/1.3 var(--font-family-ui); color: var(--color-text-label); }
+
+/* ---------- reading pane ---------- */
+.sty-pane { min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding-right: calc(10 * var(--px)); box-sizing: border-box; }
+.sty-pane.fade-b { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 34px), transparent); }
+.sty-pane.sw > * { animation: styIn var(--motion-duration-base) var(--motion-ease-out) both; }
+@keyframes styIn { from { opacity: 0; transform: translateY(var(--motion-distance-sub-slide)); } to { opacity: 1; transform: none; } }
+.noanim .sty-pane.sw > * { animation: none; }
+.sty-h { display: flex; align-items: baseline; gap: calc(12 * var(--px)); margin: 0 0 calc(12 * var(--px)); font: 700 calc(20 * var(--px))/1.3 var(--font-family-ui); color: var(--color-text-primary); letter-spacing: 0; text-transform: none; }
+.sty-h span { font: 400 calc(15 * var(--px))/1.3 var(--font-family-ui); color: var(--color-text-label); }
+.sty-k { margin: calc(16 * var(--px)) 0 calc(6 * var(--px)); font: 700 calc(17 * var(--px))/1.2 var(--font-family-ui); color: var(--color-text-primary); letter-spacing: 0; text-transform: none; }
+.sty-fn { margin: 0 0 calc(8 * var(--px)) calc(34 * var(--px)); font: 400 calc(17 * var(--px))/1.4 var(--font-family-ui); color: var(--color-text-secondary); }
+.sty-fn span { margin-right: calc(10 * var(--px)); font-size: calc(14 * var(--px)); color: var(--color-text-label); }
+
+/* Story Entry 386:7591: gutter 34 (marker) + body Figtree 20/30; Focused = 2 px focus outline r 9, body white, the source line */
+.sty-e { display: grid; grid-template-columns: calc(34 * var(--px)) minmax(0, 1fr); width: calc(700 * var(--px)); max-width: 100%; box-sizing: border-box; margin: 0 0 calc(6 * var(--px));
+  padding: calc(10 * var(--px)) calc(22 * var(--px)) calc(10 * var(--px)) 0; border-radius: var(--radius-outline); outline: 2px solid transparent; outline-offset: -2px; }
+.sty-g { display: flex; justify-content: center; padding-top: calc(9 * var(--px)); }
+.sty-t { margin: 0; font: 400 calc(20 * var(--px))/calc(30 * var(--px)) var(--font-family-ui); color: var(--color-text-secondary); }
+.sty-src { display: none; margin: calc(4 * var(--px)) 0 0; font: 500 calc(14 * var(--px))/1.3 var(--font-family-ui); color: var(--color-text-label); }
+.sty-src.sv { color: var(--color-accent-teal); }
+:is(.sty-e, .sty-q):is(:hover, :focus, :focus-visible, .gp-focus) { outline: 2px solid var(--color-accent-focus); outline-offset: -2px; background: var(--focus-row-fill, #161922); border-radius: var(--radius-outline); }
+:is(.sty-e, .sty-q):is(:hover, :focus, :focus-visible, .gp-focus) .sty-t { color: var(--color-text-primary); }
+:is(.sty-e, .sty-q):is(:hover, :focus, :focus-visible, .gp-focus) .sty-src { display: block; }
+.sty-q .sty-src { padding: 0 calc(8 * var(--px)) calc(4 * var(--px)); }
+
+/* Quote Box 386:7746: the dark message box (button/dark-rect 92 %, radius/row) + the context line */
+.sty-q { width: calc(700 * var(--px)); max-width: 100%; box-sizing: border-box; margin: 0 0 calc(10 * var(--px)); padding: calc(4 * var(--px)); outline: 2px solid transparent; outline-offset: -2px; }
+.sty-q blockquote { margin: 0; padding: calc(14 * var(--px)) calc(20 * var(--px)); background: color-mix(in srgb, var(--color-button-dark-rect) 92%, transparent); border-radius: var(--radius-row);
+  font: 400 calc(20 * var(--px))/calc(30 * var(--px)) var(--font-family-ui); color: var(--color-text-primary); }
+.sty-q figcaption { display: flex; align-items: center; gap: calc(8 * var(--px)); margin: calc(6 * var(--px)) 0 calc(2 * var(--px)); padding: 0 calc(8 * var(--px)); font: 400 calc(14 * var(--px))/1.3 var(--font-family-ui); color: var(--color-text-label); }
+
+/* ---------- Club Timeline (L2) of Club Stops 386:8943: crest, club, years, kind; one 2 px hairline between the crests ---------- */
+.sty-tl { width: calc(780 * var(--px)); max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.sty-tl::-webkit-scrollbar { display: none; }
+.sty-tl-track { display: flex; width: max-content; padding: calc(2 * var(--px)) 0; }
+.sty-stop { position: relative; flex: none; width: calc(var(--sw) * var(--px)); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; margin: 0; padding: calc(12 * var(--px)) calc(8 * var(--px)) calc(10 * var(--px));
+  border: 0; border-radius: var(--radius-outline); background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; outline: 2px solid transparent; outline-offset: -2px; }
+.sty-stop:not(:last-child)::after { content: ""; position: absolute; top: calc(38 * var(--px)); left: calc(50% + 30 * var(--px)); width: calc(var(--sw) * var(--px) - 60 * var(--px)); height: 2px; background: var(--color-divider-strong); }
+.sty-cr { display: grid; place-items: center; width: calc(52 * var(--px)); height: calc(52 * var(--px)); flex: none; }
+.sty-cr img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.sty-sh { width: calc(40 * var(--px)); height: calc(48 * var(--px)); fill: #2b2f39; stroke: rgba(255, 255, 255, .42); stroke-width: 1.5; }
+.sty-cr:has(img) .sty-sh { display: none; }
+.sty-stop b { display: flex; align-items: flex-end; justify-content: center; height: 2.5em; margin-top: calc(8 * var(--px)); font: 600 calc(17 * var(--px))/1.25 var(--font-family-ui); color: var(--color-text-primary); }
+.sty-stop b > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sty-stop .y { margin-top: calc(4 * var(--px)); font: 400 calc(15 * var(--px))/1.3 var(--font-family-ui); color: var(--color-text-label); white-space: nowrap; }
+.sty-stop .kd { font: 400 calc(13 * var(--px))/1.3 var(--font-family-ui); color: var(--color-text-label); white-space: nowrap; }
+.sty-stop.cur .kd { color: var(--color-accent-teal); }
+.sty-stop:is(:hover, :focus, :focus-visible, .gp-focus) { outline: 2px solid var(--color-accent-focus); outline-offset: -2px; background: var(--focus-row-fill, #161922); border-radius: var(--radius-outline); }
+.sty-stop.hist:is(:active, .gp-press) { transform: scale(var(--motion-scale-press)); transition: transform var(--motion-duration-instant) var(--motion-ease-out); }
+.sty-stop:not(.hist) { cursor: default; }
+.sty-note { margin-top: calc(14 * var(--px)); }
+.sty-nh { display: flex; align-items: center; gap: calc(14 * var(--px)); margin: 0 0 calc(2 * var(--px)); font: 700 calc(16 * var(--px))/1.3 var(--font-family-ui); color: var(--color-text-primary); letter-spacing: 0; text-transform: none; }
+.sty-nh span { display: inline-flex; align-items: center; gap: calc(6 * var(--px)); font: 500 calc(14 * var(--px))/1.3 var(--font-family-ui); color: var(--color-text-label); }
+.sty-nh span.sv { color: var(--color-accent-teal); }
+
+/* ---------- Look (round 12b, brief 2026-12-02_story-look.md): Look Row 398:8142 = the read-only Setting Row (no arrows) ----------
+   label 140 · value 466 (+ grey note, + teal detail line on focus only) · ID 90 right; divider under each row; Focused = outline r 9 */
+.sty-h .sty-mk { align-self: center; }
+.sty-lg { margin: calc(-6 * var(--px)) 0 calc(4 * var(--px)); font: 400 calc(15 * var(--px))/1.3 var(--font-family-ui); color: var(--color-text-label); }
+.sty-lr { display: grid; grid-template-columns: calc(140 * var(--px)) minmax(0, 1fr) calc(90 * var(--px)); column-gap: calc(14 * var(--px)); align-items: start;
+  width: calc(760 * var(--px)); max-width: 100%; box-sizing: border-box; padding: calc(10 * var(--px)) calc(12 * var(--px)); border-radius: var(--radius-outline);
+  outline: 2px solid transparent; outline-offset: -2px; box-shadow: inset 0 -1px 0 var(--color-divider); }
+.sty-lr .l { font: 400 calc(17 * var(--px))/calc(26 * var(--px)) var(--font-family-ui); color: var(--color-text-label); }
+.sty-lr .c { min-width: 0; }
+.sty-lr .v { margin: 0; font: 500 calc(20 * var(--px))/calc(26 * var(--px)) var(--font-family-ui); color: var(--color-text-primary); overflow-wrap: anywhere; }
+.sty-lr .n { margin: calc(2 * var(--px)) 0 0; font: 500 calc(14 * var(--px))/calc(18 * var(--px)) var(--font-family-ui); color: var(--color-text-label); }
+.sty-lr .d { display: none; margin: calc(4 * var(--px)) 0 0; font: 500 calc(16 * var(--px))/calc(22 * var(--px)) var(--font-family-ui); color: var(--color-accent-teal); }
+.sty-lr .id { font: 700 calc(17 * var(--px))/calc(26 * var(--px)) var(--font-family-ui); color: var(--color-text-primary); text-align: right; white-space: nowrap; }
+.sty-lr:is(:hover, :focus, :focus-visible, .gp-focus) { outline: 2px solid var(--color-accent-focus); background: var(--focus-row-fill, #161922); box-shadow: none; }
+.sty-lr:is(:hover, :focus, :focus-visible, .gp-focus) .l { font-weight: 700; color: var(--color-text-primary); }
+.sty-lr:is(:hover, :focus, :focus-visible, .gp-focus) .d { display: block; }
+
+/* ---------- Story Cell 387:7536 (label / value / tag); only link cells focus ---------- */
+.sty-c { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; box-sizing: border-box; padding: calc(6 * var(--px)) calc(10 * var(--px)); border-radius: var(--radius-outline);
+  outline: 2px solid transparent; outline-offset: -2px; color: inherit; text-decoration: none; }
+.sty-c .k { display: flex; align-items: center; gap: calc(6 * var(--px)); font: 400 calc(14 * var(--px))/1.2 var(--font-family-ui); color: var(--color-text-label); }
+.sty-c .v { display: flex; align-items: center; gap: calc(8 * var(--px)); max-width: 100%; font: 600 calc(21 * var(--px))/1.25 var(--font-family-ui); color: var(--color-text-primary); }
+.sty-c .vt { min-width: 0; overflow-wrap: anywhere; }
+.sty-c .t { max-width: 100%; font: 400 calc(13 * var(--px))/1.3 var(--font-family-ui); color: var(--color-text-label); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sty-c.miss .v { color: var(--color-text-label); }
+.sty-c.grp .t { -webkit-line-clamp: 1; }
+a.sty-c { cursor: pointer; }
+a.sty-c:is(:hover, :focus, :focus-visible, .gp-focus) { outline: 2px solid var(--color-accent-focus); outline-offset: -2px; background: var(--focus-row-fill, #161922); border-radius: var(--radius-outline); }
+a.sty-c:is(:active, .gp-press) { transform: scale(var(--motion-scale-press)); }
+.sty-chev { width: calc(8 * var(--px)); height: calc(12 * var(--px)); min-width: 6px; min-height: 9px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
+.sty-cells { display: grid; grid-template-columns: repeat(2, calc(320 * var(--px))); gap: calc(8 * var(--px)) calc(14 * var(--px)); margin: calc(2 * var(--px)) 0 calc(8 * var(--px)); }
+.sty-cells .sty-c .v { font-size: calc(20 * var(--px)); }
+
+/* ---------- Identity column ---------- */
+.sty-id { min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: calc(6 * var(--px)); scrollbar-width: none; }
+.sty-id::-webkit-scrollbar { display: none; }
+.sty-ih { margin: 0 0 calc(8 * var(--px)); font: 700 calc(17 * var(--px))/1.2 var(--font-family-ui); color: var(--color-text-primary); letter-spacing: 0; text-transform: none; }
+.sty-flags { display: inline-flex; align-items: center; gap: calc(6 * var(--px)); }
+.sty-flags:empty { display: none; }
+.sty-flag { display: block; flex: none; width: calc(24 * var(--px)); height: calc(18 * var(--px)); object-fit: cover; border-radius: 2px; }
+
+/* ---------- Empty / Error (Story Panel View=Empty 388:8069 · Error 392:8474): the Empty Note, Identity from the game ---------- */
+.sty.sty-empty { grid-template-columns: minmax(0, 1fr) calc(34 * var(--px)) calc(372 * var(--px)); }
+.sty-void { display: flex; flex-direction: column; justify-content: center; padding: 0 0 calc(30 * var(--px)) calc(332 * var(--px)); }
+.sty-void .empty-note { padding-bottom: calc(10 * var(--px)); }
+.sty-el { margin: 0; padding: 0 calc(16 * var(--px)); font: 400 calc(15 * var(--px))/1.4 var(--font-family-ui); color: var(--color-text-label); }
+
+/* ---------- Academy profile: the Sub-tab Bar sits where it does on the Story tab (G4 frame) ---------- */
+body:has(#main .yp) #main { padding-top: calc(8 * var(--px)); }
+
+@media (max-width: 900px) {
+  .sty, .sty.sty-empty { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding: 14px; }
+  .sty-vr { display: none; }
+  .sty-menu { flex-direction: row; flex-wrap: wrap; gap: 4px 18px; }
+  .sty-row { height: auto; }
+  .sty-key { margin-top: 6px; padding: 0; }
+  .sty-void { padding: 20px 0; }
+}
+/* Academy › Story header: the identity card carries POT + weeks per point (frame R12_P2) inside the 250 px row */
+.yp-story > .pf-id .pf3-dev { margin-top: 0; padding-top: calc(4 * var(--px)); }   /* the youth card fits the 250 px row at 1920 and 1366 (no card scroll) */
+.yp-story > .pf-id .pf3-dev .dcell { padding: 0; }

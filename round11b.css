@@ -1,0 +1,114 @@
+/* UI round 11b (29 Nov, Leon OK in advance: "Yes, start 11b"; briefs docs/ui_changes/2026-11-29_r11b-*.md; Figma QeCUkHXbS34AlbGkdoliCJ
+   components section 358:6898, pages section "L5 · Pages round 11b"). Tokens only (tokens.css); no new colour or radius.
+   Focus = hover (:is(:hover, :focus-visible, .gp-focus)). Text floor 13 px (max(13px, …)). */
+
+/* ---------- Match Centre KEY MOMENTS as label/value cells (Key Moment Row 359:7067) ---------- */
+.mc-mom.km { max-height: calc(300 * var(--px)); overflow-y: auto; overflow-x: hidden; }
+.mc-mom.km li.km-row { display: grid; grid-template-columns: calc(86 * var(--px)) minmax(0, 1fr) calc(16 * var(--px)); align-items: center; gap: calc(12 * var(--px));
+  height: auto; min-height: calc(68 * var(--px)); padding: calc(6 * var(--px)) calc(8 * var(--px)); border-bottom: 1px solid var(--color-divider); border-radius: var(--radius-outline, 8px); outline: none; }
+.km-when { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mc-mom .km-when b { font: 600 max(15px, calc(22 * var(--px)))/1.1 var(--font-family-ui); color: var(--color-text-primary); }
+.mc-mom .km-when small { font: 400 max(13px, calc(15 * var(--px)))/1.2 var(--font-family-ui); color: var(--color-text-label); white-space: nowrap; }
+.km-cells { display: flex; flex-wrap: wrap; column-gap: calc(16 * var(--px)); row-gap: 2px; min-width: 0; }
+.km-c { padding: 0; }
+.km-c > .k { font-size: max(13px, calc(14 * var(--px))); }
+.km-c > .v { font-size: max(14px, calc(20 * var(--px))); }
+.km-c > .v > i { font-size: max(13px, calc(13 * var(--px))); }
+.mc-mom i.km-go { font: 600 max(16px, calc(26 * var(--px)))/1 var(--font-family-ui); color: var(--color-accent-teal); text-align: right; }
+.mc-mom li.km-row.seen { cursor: pointer; }
+.mc-mom li.km-row:is(:hover, :focus-visible, .gp-focus) { background: var(--focus-row-fill, #161922); box-shadow: inset 0 0 0 var(--border-focus) var(--color-accent-focus); }
+.mc-mom li.km-row:not(.seen):is(:hover, :focus-visible, .gp-focus) { box-shadow: inset 0 0 0 1px var(--color-divider-strong); }
+
+/* ---------- season pitch cards (Who wins it where, Patterns How / After, Line & Press) ---------- */
+.b11-card { position: relative; display: flex; flex-direction: column; min-height: 0; outline: none; }
+.b11-card:is(:hover, :focus-visible, .gp-focus) { box-shadow: inset 0 0 0 var(--border-focus) var(--color-accent-focus), 0 0 calc(18 * var(--px)) var(--color-accent-focus-glow); }
+.b11-card > header { display: flex; align-items: flex-start; justify-content: space-between; gap: calc(12 * var(--px)); }
+.b11-card h3 { margin: calc(8 * var(--px)) 0 0; font: 600 max(17px, calc(28 * var(--px)))/1.2 var(--font-family-ui); color: var(--color-text-primary); }
+.b11-card .pp-sub { white-space: normal; overflow: visible; text-overflow: clip; margin: calc(4 * var(--px)) 0 0; font: 400 max(13px, calc(16 * var(--px)))/1.3 var(--font-family-ui); color: var(--color-text-label); }
+.b11-card .pp-rows { margin-top: auto; }
+.b11-zones { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 3%; padding: 1.5%; }
+.b11-zone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(4 * var(--px)); border-radius: calc(6 * var(--px)); background: var(--color-surface-panel); opacity: .94; min-width: 0; }
+.b11-zone .hl { display: flex; align-items: center; gap: calc(5 * var(--px)); font: 600 max(13px, calc(19 * var(--px)))/1.1 var(--font-family-ui); color: var(--color-text-primary); white-space: nowrap; }
+.b11-zone .hl.hollow { font-weight: 400; font-size: max(13px, calc(14 * var(--px))); color: var(--color-text-label); }
+.b11-zone .hl.grey { opacity: .35; }
+.b11-zone .dot { width: calc(8 * var(--px)); height: calc(8 * var(--px)); min-width: 6px; min-height: 6px; border-radius: 50%; }
+.b11-zone .dot.p1 { background: var(--color-marker-p1); } .b11-zone .dot.p2 { background: var(--color-marker-p2); }
+.b11-zone.heat { background: var(--color-rating-low); }
+.b11-zone .big { font: 600 max(15px, calc(24 * var(--px)))/1 var(--font-family-ui); color: var(--color-text-primary); }
+.b11-zone .of { font: 400 max(13px, calc(14 * var(--px)))/1 var(--font-family-ui); color: var(--color-text-secondary); }
+.b11-pitch { position: relative; margin: calc(12 * var(--px)) auto calc(12 * var(--px)); height: calc(470 * var(--px)); aspect-ratio: 280 / 432; }
+.b11-pitch > .pp-pitch, .b11-pitch > .pp-pitch svg { width: 100%; height: 100%; }
+.b11-pitch > .pp-pitch { position: absolute; inset: 0; margin: 0; }
+/* How: losses per button, Leon bar above Peti bar */
+.b11-how { display: flex; flex-direction: column; gap: calc(10 * var(--px)); margin-top: calc(14 * var(--px)); }
+.b11-how .grp > span { font: 500 max(13px, calc(17 * var(--px)))/1.2 var(--font-family-ui); color: var(--color-text-secondary); }
+.b11-how .bar { display: grid; grid-template-columns: minmax(0, 1fr) calc(44 * var(--px)) calc(116 * var(--px)); align-items: center; gap: calc(10 * var(--px)); margin-top: 3px; }
+.b11-how .bar i { display: block; height: calc(12 * var(--px)); min-height: 8px; border-radius: 3px; }
+.b11-how .bar i.p1 { background: var(--color-marker-p1); } .b11-how .bar i.p2 { background: var(--color-marker-p2); }
+.b11-how .bar b { font: 600 max(13px, calc(18 * var(--px)))/1 var(--font-family-ui); color: var(--color-text-primary); text-align: right; }
+.b11-how .bar small { font: 400 max(13px, calc(14 * var(--px)))/1 var(--font-family-ui); color: var(--color-text-label); white-space: nowrap; }
+.b11-how .bar small.hot { color: var(--color-rating-low); }
+.b11-how .bar.grey { opacity: .35; }
+/* Line & Press columns */
+.b11-cols { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: calc(6 * var(--px)); height: calc(190 * var(--px)); margin: calc(14 * var(--px)) 0 calc(4 * var(--px)); border-bottom: 1px solid var(--color-divider); }
+.b11-col { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.b11-col .bar { width: 64%; border-radius: 3px 3px 0 0; background: var(--color-facts-away); opacity: .85; }
+.b11-col .bar.press { background: var(--color-state-positive); opacity: .9; }
+.b11-col .tick { position: absolute; left: 12%; right: 12%; height: 3px; background: var(--color-text-primary); }
+.b11-col .val { font: 600 max(13px, calc(13 * var(--px)))/1 var(--font-family-ui); color: var(--color-text-secondary); margin-bottom: 4px; }
+.b11-labs { display: flex; justify-content: space-between; gap: calc(6 * var(--px)); }
+.b11-labs span { flex: 1; min-width: 0; text-align: center; font: 400 max(13px, calc(13 * var(--px)))/1.2 var(--font-family-ui); color: var(--color-text-label); }
+.mc-pan.b11-lp { margin-top: calc(30 * var(--px)); }
+
+/* ---------- Matches › Season: PREMIO BORGONOVO · OURS group ---------- */
+.ssn-panel .grp .stk-k b.r11b-un { margin-left: calc(10 * var(--px)); font: 600 max(13px, calc(14 * var(--px)))/1 var(--font-family-ui); color: var(--color-gold); text-transform: none; }
+button.dcell.pm-pick > .v.muted { font-weight: 500; }
+.pm-pickrow.on > .qt b { color: var(--color-gold); }
+
+/* ---------- Matches › Almanac scope (Almanac Panel 362:7118) ---------- */
+.alm-panel { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); gap: calc(40 * var(--px)); padding: calc(22 * var(--px)) calc(24 * var(--px)); }
+.alm-col { display: flex; flex-direction: column; gap: calc(10 * var(--px)); min-width: 0; }
+.alm-k { display: flex; align-items: center; gap: calc(10 * var(--px)); }
+.alm-k small { font: 500 max(13px, calc(14 * var(--px)))/1 var(--font-family-ui); color: var(--color-text-label); }
+.alm-season { display: flex; flex-direction: column; gap: calc(4 * var(--px)); padding: calc(6 * var(--px)) 0 calc(10 * var(--px)); border-bottom: 1px solid var(--color-divider); }
+.alm-season .l1 { display: flex; flex-wrap: wrap; align-items: center; column-gap: calc(22 * var(--px)); row-gap: 4px; }
+.alm-season .l1 > b { font: 600 max(15px, calc(20 * var(--px)))/1.2 var(--font-family-ui); color: var(--color-text-primary); }
+.alm-season .real { font: 400 max(13px, calc(15 * var(--px)))/1.3 var(--font-family-ui); color: var(--color-text-label); }
+.alm-hon { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: calc(10 * var(--px)); padding: calc(6 * var(--px)) calc(8 * var(--px)) calc(10 * var(--px)); margin: 0 calc(-8 * var(--px)); border: 0; border-bottom: 1px solid var(--color-divider); background: none; text-align: left; cursor: pointer; color: inherit; border-radius: var(--radius-outline, 8px); }
+.alm-hon > span { font: 500 max(13px, calc(17 * var(--px)))/1.3 var(--font-family-ui); color: var(--color-text-secondary); }
+.alm-hon > small { font: 400 max(13px, calc(15 * var(--px)))/1.3 var(--font-family-ui); color: var(--color-text-label); }
+.alm-hon-list { display: flex; flex-direction: column; gap: 2px; padding: 0 0 calc(6 * var(--px)); }
+.alm-hon-list div { display: flex; justify-content: space-between; gap: calc(10 * var(--px)); font: 400 max(13px, calc(15 * var(--px)))/1.3 var(--font-family-ui); color: var(--color-text-label); }
+.alm-hon-list div b { font-weight: 500; color: var(--color-text-secondary); }
+.alm-rb { display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--px)); }
+.alm-rb .ssn-seg { flex: none; }
+.alm-cells { display: flex; flex-wrap: wrap; column-gap: calc(20 * var(--px)); row-gap: calc(6 * var(--px)); }
+.alm-obj { display: flex; flex-direction: column; gap: calc(8 * var(--px)); padding: calc(12 * var(--px)) calc(14 * var(--px)); border: 0; border-radius: calc(10 * var(--px)); background: var(--color-surface-panel); text-align: left; color: inherit; cursor: pointer; outline: none; }
+.alm-obj .h { display: flex; align-items: baseline; justify-content: space-between; gap: calc(8 * var(--px)); }
+.alm-obj .h b { font: 600 max(14px, calc(18 * var(--px)))/1.2 var(--font-family-ui); color: var(--color-text-primary); }
+.alm-obj .h span { font: 600 max(13px, calc(16 * var(--px)))/1.2 var(--font-family-ui); color: var(--color-text-primary); white-space: nowrap; }
+.alm-obj .h span.gold { color: var(--color-gold); } .alm-obj .h span.muted { color: var(--color-text-label); font-weight: 500; }
+.alm-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.alm-tiers i { height: calc(8 * var(--px)); min-height: 6px; border-radius: 3px; background: var(--color-progress-track); }
+.alm-tiers i.on { background: var(--color-gold); }
+.alm-obj .v { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: calc(8 * var(--px)); }
+.alm-obj .v b { font: 600 max(14px, calc(18 * var(--px)))/1.2 var(--font-family-ui); color: var(--color-text-primary); }
+.alm-obj .v small { font: 400 max(13px, calc(14 * var(--px)))/1.3 var(--font-family-ui); color: var(--color-text-label); }
+.alm-leg { display: flex; flex-direction: column; gap: calc(6 * var(--px)); padding: calc(8 * var(--px)) calc(8 * var(--px)) calc(10 * var(--px)); margin: 0 calc(-8 * var(--px)); border-bottom: 1px solid var(--color-divider); border-radius: var(--radius-outline, 8px); color: inherit; text-decoration: none; outline: none; }
+.alm-leg .h { display: flex; justify-content: space-between; align-items: baseline; gap: calc(10 * var(--px)); }
+.alm-leg .h b { font: 600 max(14px, calc(18 * var(--px)))/1.2 var(--font-family-ui); color: var(--color-text-primary); }
+.alm-leg .h span { font: 600 max(13px, calc(16 * var(--px)))/1.2 var(--font-family-ui); color: var(--color-text-secondary); text-align: right; }
+.alm-leg .alm-bar { display: block; height: calc(6 * var(--px)); min-height: 4px; border-radius: 3px; background: var(--color-progress-track); overflow: hidden; }
+.alm-leg .alm-bar i { display: block; height: 100%; border-radius: 3px; background: var(--color-gold); }
+.alm-note { margin: calc(4 * var(--px)) 0 0; font: 400 max(13px, calc(14 * var(--px)))/1.35 var(--font-family-ui); color: var(--color-text-label); }
+:is(.alm-obj, .alm-leg, .alm-hon):is(:hover, :focus-visible, .gp-focus) { background: var(--focus-row-fill, #161922); box-shadow: inset 0 0 0 var(--border-focus) var(--color-accent-focus); }
+
+/* ---------- 1366 / 390 ---------- */
+@media (max-width: 1500px) {
+  .alm-panel { gap: calc(24 * var(--px)); padding: calc(18 * var(--px)) calc(18 * var(--px)); }
+}
+@media (max-width: 900px) {
+  .alm-panel { grid-template-columns: 1fr; gap: 18px; padding: 16px; }
+  .alm-rb { flex-wrap: wrap; }
+}
+.b11-how .bar i.ai { background: var(--color-text-label); }

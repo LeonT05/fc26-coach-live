@@ -1,0 +1,57 @@
+/* Pre-match glance (approved Figma frames 135:3009 / 135:3040): large type on a dimmed backdrop, readable from ~2 m */
+.pm { position: relative; padding: 0 0 calc(40 * var(--px)); }
+body:has(.pm)::after { content: ""; position: fixed; inset: 0; background: rgba(5, 7, 12, .55); z-index: -1; pointer-events: none; }
+.pm-head { display: flex; align-items: center; gap: calc(18 * var(--px)); margin: 0 0 calc(18 * var(--px)); }
+.pm-head .ring { width: calc(48 * var(--px)); height: calc(48 * var(--px)); border: 2px solid #fff; border-radius: 50%; display: grid; place-items: center; font: italic 900 calc(24 * var(--px))/1 var(--font-family-wordmark); }
+.pm-head b { font: 700 calc(28 * var(--px))/1 var(--font-family-ui); } .pm-head span { font: 400 calc(22 * var(--px))/1.3 var(--font-family-ui); color: #9FA4A8; }
+.pm-fix { display: flex; align-items: center; gap: calc(26 * var(--px)); }
+.pm-fix .cr { display: flex; gap: calc(20 * var(--px)); } .pm-fix .badge { width: var(--size-crest-l); height: var(--size-crest-l); }
+.pm h1 { margin: 0; text-transform: none; font: 900 calc(64 * var(--px))/1.1 var(--font-family-display); letter-spacing: .01em; }
+.pm-fix p { margin: calc(6 * var(--px)) 0 0; font: 400 calc(26 * var(--px))/1.3 var(--font-family-ui); color: #B5B9BE; }
+.pm-warn { margin: calc(14 * var(--px)) 0 0; font: 400 calc(30 * var(--px))/1.3 var(--font-family-ui); color: #F3B80C; }
+/* round 10 (frames r10_B1 / B2 / B3): the glance = ONE panel of label + value rows; values ~40 px at 1920 (2 m) */
+.pm-pan { list-style: none; margin: calc(36 * var(--px)) 0 0; padding: calc(4 * var(--px)) calc(32 * var(--px)); display: grid; gap: 0;
+  background: var(--color-surface-panel); border-radius: var(--radius-card); }
+.pm-r { display: grid; grid-template-columns: calc(182 * var(--px)) minmax(0, 1fr); align-items: center; column-gap: calc(24 * var(--px)); padding: calc(16 * var(--px)) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-label) 60%, transparent); border-radius: 0; }
+.pm-r:last-child { border-bottom: 0; }
+.pm-r > b { font: 700 max(13px, calc(22 * var(--px)))/1.2 var(--font-family-ui); color: var(--color-accent-teal); text-transform: uppercase; letter-spacing: .02em; }
+.pm-r > span { min-width: 0; font: 600 calc(40 * var(--px))/1.15 var(--font-family-ui); color: var(--color-text-primary); overflow-wrap: anywhere; }
+.pm-r small { display: block; margin-top: calc(4 * var(--px)); font: 400 max(13px, calc(22 * var(--px)))/1.3 var(--font-family-ui); color: var(--color-text-label); }
+.pm-r.dim > span { color: var(--color-text-label); }
+.pm-cells { display: flex; flex-wrap: wrap; column-gap: calc(56 * var(--px)); row-gap: calc(12 * var(--px)); min-width: 0; }
+.pm-tg .dcell.l { padding: 0; }
+.pm-tg .dcell.l > .k { font-size: max(13px, calc(22 * var(--px))); color: var(--color-text-label); }
+.pm-tg .dcell.l > .v { font-size: calc(40 * var(--px)); line-height: 1.15; font-weight: 600; }
+.pm-tg .dcell.l > .v > i { font-size: max(13px, calc(18 * var(--px))); }
+/* empty state: big line, one warning line, two Data Cells L, the primary pill (pad entry) */
+.pm-empty h1 { margin-top: calc(40 * var(--px)); font-size: calc(72 * var(--px)); }
+.pm-empty .pm-warn { color: var(--color-gold); }
+.pm-empty .pm-cells { margin-top: calc(28 * var(--px)); column-gap: calc(40 * var(--px)); }
+.pm-empty .dcell.l > .k { font-size: max(13px, calc(15 * var(--px))); }
+.pm-empty .dcell.l > .v > i { font-size: max(13px, calc(13 * var(--px))); }
+.pm-pills { margin-top: calc(24 * var(--px)); }
+.pm .pm-warn { color: var(--color-gold); }
+body:has(.pm) [data-stb].stb-title .stb-meta { font-size: max(13px, calc(17 * var(--px))); }
+@media (max-width: 900px) {
+  .pm h1, .pm-empty h1 { font-size: 34px; overflow-wrap: anywhere; } .pm-fix { flex-wrap: wrap; }
+  .pm-pan { padding: 4px 16px; margin-top: 24px; }
+  .pm-r { grid-template-columns: minmax(0, 1fr); row-gap: 6px; padding: 14px 0; }
+  .pm-r > span { font-size: 24px; } .pm-r small { font-size: 15px; } .pm-tg .dcell.l > .v { font-size: 24px; }
+  .pm-warn { font-size: 18px; } .pm-empty .pm-cells { flex-direction: column; row-gap: 10px; }
+  .pm-empty .dcell.l > .k { font-size: 15px; } .pm-empty .dcell.l > .v { font-size: 26px; white-space: normal; flex-wrap: wrap; }
+  .pm-empty .dcell.l > .v > i { font-size: 13px; }
+  body:has(.pm) [data-stb].stb-title { flex-wrap: wrap; height: auto; row-gap: 8px; }
+  body:has(.pm) [data-stb].stb-title .stb-meta { flex-basis: 100%; margin-left: 0; white-space: normal; font-size: 13px; }
+}
+.pm-toast { position: fixed; right: calc(40 * var(--px)); top: calc(130 * var(--px)); z-index: 1400; display: flex; align-items: center; gap: calc(14 * var(--px));
+  padding: calc(14 * var(--px)) calc(18 * var(--px)); background: #12151D; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 12px 30px rgba(0,0,0,.45); animation: pmIn .3s ease both; }
+.pm-toast[hidden] { display: none; } .pm-toast b { font: 700 calc(18 * var(--px))/1.2 var(--font-family-ui); } .pm-toast span { font: 400 calc(18 * var(--px))/1.2 var(--font-family-ui); color: #C9CED1; }
+.pm-toast .btn { height: calc(40 * var(--px)); } .pm-x { background: none; border: 0; color: #9FA4A8; font-size: 22px; cursor: pointer; }
+@keyframes pmIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.pm .pm-head .ring, .pm .pm-head b { display: none; }  /* the normal shell header is shown now (QA SH-2); keep the "detected" line */
+
+.pm-toast { top: auto !important; bottom: calc(var(--prompt-h) - 84 * var(--px) + 14 * var(--px)) !important; right: calc(40 * var(--px)); z-index: 1350; }
+
+.pm-toast { right: max(calc(16 * var(--px)), calc((100vw - min(100vw, calc(2560 * var(--px)))) / 2 + var(--layout-safe-x))) !important; max-width: calc(min(100vw, calc(2560 * var(--px))) - 2 * var(--layout-safe-x)); box-sizing: border-box; }
+body:has(.rp2) .pm-toast, body:has(.mc-pop:not([hidden])) .pm-toast, body:has(.overlay.on) .pm-toast { display: none !important; }
